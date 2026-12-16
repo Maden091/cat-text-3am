@@ -1,19 +1,22 @@
 from pathlib import Path
 
-ENTRY = "I have relocated your left AirPod behind the fridge. We can negotiate its return at 3:15."
+MAX_LENGTH = 120
+ENTRY = "I knocked your water glass onto your laptop. We're both awake now, so let's discuss breakfast."
 
 
-def validate_entry(text: str) -> None:
+def validate(text: str) -> None:
+    """Ensure ENTRY is a non-empty single line within MAX_LENGTH."""
     if not isinstance(text, str) or not text.strip():
         raise ValueError("ENTRY must be a non-empty string.")
-    if len(text) > 120:
-        raise ValueError(f"ENTRY exceeds 120 characters ({len(text)}).")
     if "\n" in text or "\r" in text:
         raise ValueError("ENTRY must be a single line.")
+    if len(text) > MAX_LENGTH:
+        raise ValueError(f"ENTRY exceeds {MAX_LENGTH} characters ({len(text)}).")
 
 
 def main() -> None:
-    validate_entry(ENTRY)
+    """Validate and print ENTRY, then best-effort write to /output/entry.txt."""
+    validate(ENTRY)
     print(ENTRY)
 
     try:
